@@ -1,6 +1,7 @@
 """Conservative, read-only source scanner."""
-from pathlib import Path
 import re
+from collections.abc import Iterator
+from pathlib import Path
 
 from aihuman.core.models import Finding
 
@@ -21,7 +22,7 @@ RULES: tuple[tuple[str, str, str, re.Pattern[str], str], ...] = (
 )
 
 
-def _iter_files(target: Path):
+def _iter_files(target: Path) -> Iterator[Path]:
     if target.is_file():
         if target.suffix.lower() in DEFAULT_EXTENSIONS:
             yield target
